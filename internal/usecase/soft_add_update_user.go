@@ -19,7 +19,11 @@ func (u *UseCase) AddOneSoftwareUser(id string, softwareForm entity.SoftUser, ed
 	}
 	softwareForm.GLPITicketID = ticketID
 
-	softwareForm.Permissions = normalizeSoftUserPermissions(softwareForm.Permissions, true)
+	permissions, err := normalizeSoftPermissionTickets(softwareForm.Permissions)
+	if err != nil {
+		return nil, err
+	}
+	softwareForm.Permissions = normalizeSoftUserPermissions(permissions, true)
 
 	currentTime, err := CurrentTimeFormattedRFC3339()
 	if err != nil {
@@ -38,7 +42,11 @@ func (u *UseCase) AddOneSoftwareUser(id string, softwareForm entity.SoftUser, ed
 
 func (u *UseCase) UpdateOneSoftwareUser(softwareForm entity.SoftUser, editor string) (map[string]interface{}, error) {
 	if softwareForm.Permissions != nil {
-		softwareForm.Permissions = normalizeSoftUserPermissions(softwareForm.Permissions, false)
+		permissions, err := normalizeSoftPermissionTickets(softwareForm.Permissions)
+		if err != nil {
+			return nil, err
+		}
+		softwareForm.Permissions = normalizeSoftUserPermissions(permissions, false)
 	}
 
 	ticketID, err := normalizeSoftTicketID(softwareForm.GLPITicketID)

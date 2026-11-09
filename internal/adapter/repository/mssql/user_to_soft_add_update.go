@@ -108,10 +108,11 @@ func upsertSoftAccountState(tx *gorp.Transaction, userID int64, requested *entit
 func insertSoftPermission(tx *gorp.Transaction, userID int64, permission entity.SoftUserPermission) (entity.SoftUserPermission, error) {
 	var id int64
 	err := tx.QueryRow(`
-		INSERT INTO dbo.UserSoftwaresPermissions (id_user_software, name, enddate, sended)
+		INSERT INTO dbo.UserSoftwaresPermissions (id_user_software, name, enddate, sended, glpi_ticket_id)
 		OUTPUT INSERTED.id
-		VALUES ($1, $2, $3, $4)`,
-		userID, permission.Name, nullableSoftDate(permission.EndDate), softPermissionSended(permission)).Scan(&id)
+		VALUES ($1, $2, $3, $4, $5)`,
+		userID, permission.Name, nullableSoftDate(permission.EndDate), softPermissionSended(permission),
+		nullableSoftString(permission.GLPITicketID)).Scan(&id)
 	if err != nil {
 		return permission, err
 	}
@@ -168,9 +169,10 @@ func syncSoftPermissions(tx *gorp.Transaction, userID int64, permissions []entit
 		if permission.Id > 0 && existingByID[permission.Id] {
 			_, err = tx.Exec(`
 				UPDATE dbo.UserSoftwaresPermissions
-				SET name = $1, enddate = $2, sended = $3
-				WHERE id = $4 AND id_user_software = $5`,
-				permission.Name, nullableSoftDate(permission.EndDate), softPermissionSended(permission), permission.Id, userID)
+				SET name = $1, enddate = $2, sended = $3, glpi_ticket_id = $4
+				WHERE id = $5 AND id_user_software = $6`,
+				permission.Name, nullableSoftDate(permission.EndDate), softPermissionSended(permission),
+				nullableSoftString(permission.GLPITicketID), permission.Id, userID)
 			if err != nil {
 				return nil, err
 			}

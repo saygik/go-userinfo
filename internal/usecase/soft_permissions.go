@@ -52,6 +52,19 @@ func normalizeSoftUserPermissions(perms []entity.SoftUserPermission, isNew bool)
 	return result
 }
 
+// normalizeSoftPermissionTickets проверяет и нормализует ID заявки GLPI
+// у каждого полномочия.
+func normalizeSoftPermissionTickets(perms []entity.SoftUserPermission) ([]entity.SoftUserPermission, error) {
+	for i := range perms {
+		ticketID, err := normalizeSoftTicketID(perms[i].GLPITicketID)
+		if err != nil {
+			return nil, err
+		}
+		perms[i].GLPITicketID = ticketID
+	}
+	return perms, nil
+}
+
 // softUserResponse формирует ответ API с данными AD и списком полномочий.
 func (u *UseCase) softUserResponse(user entity.SoftUser) map[string]interface{} {
 	adUser := u.GetUserADPropertysShort(user.Name)

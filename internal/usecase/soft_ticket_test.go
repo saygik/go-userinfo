@@ -3,7 +3,31 @@ package usecase
 import (
 	"strings"
 	"testing"
+
+	"github.com/saygik/go-userinfo/internal/entity"
 )
+
+func TestNormalizeSoftPermissionTickets(t *testing.T) {
+	got, err := normalizeSoftPermissionTickets([]entity.SoftUserPermission{
+		{Name: "Основные полномочия", GLPITicketID: " 123 "},
+		{Name: "Дополнительные полномочия", GLPITicketID: ""},
+	})
+	if err != nil {
+		t.Fatalf("normalizeSoftPermissionTickets() returned error: %v", err)
+	}
+	if got[0].GLPITicketID != "123" {
+		t.Fatalf("first permission ticket = %q, want %q", got[0].GLPITicketID, "123")
+	}
+	if got[1].GLPITicketID != "" {
+		t.Fatalf("second permission ticket = %q, want empty", got[1].GLPITicketID)
+	}
+
+	if _, err = normalizeSoftPermissionTickets([]entity.SoftUserPermission{
+		{Name: "Основные полномочия", GLPITicketID: "12ab"},
+	}); err == nil {
+		t.Fatal("normalizeSoftPermissionTickets() expected error for non-numeric ticket")
+	}
+}
 
 func TestNormalizeSoftTicketID(t *testing.T) {
 	tests := []struct {

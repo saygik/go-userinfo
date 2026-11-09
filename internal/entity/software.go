@@ -131,13 +131,15 @@ type SoftUserAccountState struct {
 }
 
 // SoftUserPermission — отдельное полномочие пользователя на систему.
-// У каждого полномочия свой срок действия и признак отправленного оповещения.
+// У каждого полномочия свой срок действия, признак отправленного оповещения
+// и номер заявки GLPI.
 type SoftUserPermission struct {
-	Id         int64  `db:"id" json:"id"`
-	IdUserSoft int64  `db:"id_user_software" json:"id_user_software,omitempty"`
-	Name       string `db:"name" json:"name"`
-	EndDate    string `db:"enddate" json:"enddate,omitempty"`
-	Sended     bool   `db:"sended" json:"sended"`
+	Id           int64  `db:"id" json:"id"`
+	IdUserSoft   int64  `db:"id_user_software" json:"id_user_software,omitempty"`
+	Name         string `db:"name" json:"name"`
+	EndDate      string `db:"enddate" json:"enddate,omitempty"`
+	Sended       bool   `db:"sended" json:"sended"`
+	GLPITicketID string `db:"glpi_ticket_id" json:"glpi_ticket_id,omitempty"`
 }
 
 // SoftUserPermissionEOL — строка для рассылки оповещений об окончании полномочий.
@@ -154,15 +156,18 @@ type SoftUserPermissionEOL struct {
 }
 
 type SoftUser struct {
-	Id           int64                  `db:"id" json:"id"`
-	IdSoft       int                    `db:"id_soft" json:"id_soft"`
-	SoftName     string                 `db:"soft_name" json:"soft_name,omitempty"`
-	Name         string                 `db:"user_name" json:"name"`
-	Login        string                 `db:"user_login" json:"login,omitempty"`
-	Comment      string                 `db:"user_comment" json:"comment,omitempty"`
-	Fio          string                 `db:"fio" json:"fio,omitempty"`
-	External     bool                   `db:"external" json:"external"`
-	Mail         string                 `db:"mail" json:"mail,omitempty"`
+	Id       int64  `db:"id" json:"id"`
+	IdSoft   int    `db:"id_soft" json:"id_soft"`
+	SoftName string `db:"soft_name" json:"soft_name,omitempty"`
+	Name     string `db:"user_name" json:"name"`
+	Login    string `db:"user_login" json:"login,omitempty"`
+	Comment  string `db:"user_comment" json:"comment,omitempty"`
+	Fio      string `db:"fio" json:"fio,omitempty"`
+	External bool   `db:"external" json:"external"`
+	Mail     string `db:"mail" json:"mail,omitempty"`
+	// Устаревшее поле уровня связи «пользователь — система».
+	// Оставлено для совместимости; актуальный номер заявки хранится
+	// в каждом SoftUserPermission.
 	GLPITicketID string                 `db:"glpi_ticket_id" json:"glpi_ticket_id,omitempty"`
 	Editor       string                 `db:"editor" json:"editor"`
 	LastChanges  string                 `db:"last_changes" json:"last_changes"`

@@ -19,7 +19,8 @@
 - `id_user_software` — ссылка на пользователя системы;
 - `name` — название полномочий (первое всегда «Основные полномочия»);
 - `enddate` — срок окончания;
-- `sended` — отправлено ли оповещение об окончании.
+- `sended` — отправлено ли оповещение об окончании;
+- `glpi_ticket_id` — необязательный номер заявки GLPI по этому полномочию.
 
 API `/api/software/one/:id/users` и `/api/software/all/users` возвращает массив `permissions`:
 
@@ -30,7 +31,7 @@ API `/api/software/one/:id/users` и `/api/software/all/users` возвраща�
   "fio": "Иванов Иван Иванович",
   "mail": "user@domain.local",
   "permissions": [
-    { "id": 1, "name": "Основные полномочия", "enddate": "2027-01-01T00:00:00+03:00", "sended": false },
+    { "id": 1, "name": "Основные полномочия", "enddate": "2027-01-01T00:00:00+03:00", "sended": false, "glpi_ticket_id": "123456" },
     { "id": 2, "name": "Доступ к отчётам", "enddate": "", "sended": false }
   ]
 }

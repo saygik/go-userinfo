@@ -79,7 +79,8 @@ func softPermissionsEqual(left, right []entity.SoftUserPermission) bool {
 	for i := range left {
 		if left[i].Name != right[i].Name ||
 			left[i].EndDate != right[i].EndDate ||
-			left[i].Sended != right[i].Sended {
+			left[i].Sended != right[i].Sended ||
+			left[i].GLPITicketID != right[i].GLPITicketID {
 			return false
 		}
 	}

@@ -25,7 +25,8 @@ const softPermissionSelectColumns = `
 	       p.id_user_software,
 	       p.name,
 	       COALESCE(CONVERT(varchar(40), p.enddate, 127), '') AS enddate,
-	       p.sended
+	       p.sended,
+	       COALESCE(p.glpi_ticket_id, '') AS glpi_ticket_id
 	FROM dbo.UserSoftwaresPermissions p`
 
 const softAccountStateSelectColumns = `
