@@ -59,6 +59,24 @@ func (h *Handler) GetGLPIUsers(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"data": users})
 }
 
+// GetGLPIComputers возвращает компьютеры организаций, доступных
+// текущему пользователю по его профилям GLPI.
+func (h *Handler) GetGLPIComputers(c *gin.Context) {
+	user := getUserID(c)
+	if user == "" {
+		c.AbortWithStatusJSON(http.StatusForbidden, gin.H{"error": "Сначала войдите в систему"})
+		return
+	}
+
+	data, err := h.uc.GetGLPIComputers(user)
+	if err != nil {
+		c.AbortWithStatusJSON(http.StatusNotAcceptable, gin.H{"message": "Ошибка получения компьютеров из GLPI", "error": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": data})
+}
+
 func (h *Handler) GetGLPITicketSolutionTemplates(c *gin.Context) {
 
 	ticketId := c.Param("id")

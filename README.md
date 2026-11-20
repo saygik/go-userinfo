@@ -237,6 +237,7 @@ API `/api/software/one/:id/users` и `/api/software/all/users` возвраща�
 | GLPI | POST | `/api/glpi/solution/ticket/:id` | да | Добавить решение заявки. |
 | GLPI | GET | `/api/glpi/problem/:id` | да | Получить проблему. |
 | GLPI | GET | `/api/glpi/users` | да | Список пользователей GLPI. |
+| GLPI | GET | `/api/glpi/computers` | да | Компьютеры организаций, доступных пользователю по его профилям GLPI. |
 | GLPI | GET | `/api/glpi/otkazes` | да | Отказы за период. |
 | GLPI | GET | `/api/glpi/problems` | да | Проблемы за период. |
 | GLPI | GET | `/api/glpi/statistics/tickets` | да | Статистика по заявкам. |

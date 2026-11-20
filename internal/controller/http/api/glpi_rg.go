@@ -17,6 +17,7 @@ func (h *Handler) NewGlpiRouterGroup() *gin.RouterGroup {
 	rg.POST("/solution/ticket/:id", h.TokenAuthMiddleware(), h.AddTicketSolution)              // * Решение заявки
 	rg.GET("/problem/:id", h.TokenAuthMiddleware(), h.GetProblem)                              // * Проблема
 	rg.GET("/users", h.TokenAuthMiddleware(), h.GetGLPIUsers)
+	rg.GET("/computers", h.TokenAuthMiddleware(), h.GetGLPIComputers)                                        // * Компьютеры GLPI по доступным организациям
 	rg.GET("/otkazes", h.TokenAuthMiddleware(), h.GetOtkazes)                                                // * Отказы
 	rg.GET("/problems", h.TokenAuthMiddleware(), h.GetProblems)                                              // * Проблемы
 	rg.GET("/statistics/tickets", h.TokenAuthMiddleware(), h.GetStatTickets)                                 // * Статистика по заявкам

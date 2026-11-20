@@ -282,3 +282,39 @@ type GLPI_Computer_Agent struct {
 	LastContact string `db:"last_contact" json:"last_contact"`
 	Version     string `db:"version" json:"version"`
 }
+
+// GLPIEntity — организация GLPI (glpi_entities).
+type GLPIEntity struct {
+	Id           int    `db:"id" json:"id"`
+	Completename string `db:"completename" json:"completename"`
+	// Ancestors — JSON-массив id родительских организаций из ancestors_cache.
+	// Нужен только для проверки рекурсивных прав и в JSON не отдаётся.
+	Ancestors string `db:"ancestors" json:"-"`
+}
+
+// GLPIComputer — компьютер из инвентаря GLPI.
+type GLPIComputer struct {
+	Id            int    `db:"id" json:"id"`
+	Name          string `db:"name" json:"name"`
+	EntityId      int    `db:"entity_id" json:"entity_id"`
+	Entity        string `db:"entity" json:"entity"`
+	OS            string `db:"os" json:"os"`
+	Serial        string `db:"serial" json:"serial"`
+	Inventory     string `db:"inventory" json:"inventory"`
+	InventoryDate string `db:"inventory_date" json:"inventory_date"`
+	Status        string `db:"status" json:"status"`
+}
+
+// GLPIEntityFilter — организация верхнего уровня для фильтра.
+// EntityIDs — доступные пользователю организации внутри неё (включая саму).
+type GLPIEntityFilter struct {
+	Id           int    `json:"id"`
+	Completename string `json:"completename"`
+	EntityIDs    []int  `json:"entity_ids"`
+}
+
+// GLPIComputersResult — доступные пользователю организации и компьютеры.
+type GLPIComputersResult struct {
+	Entities  []GLPIEntityFilter `json:"entities"`
+	Computers []GLPIComputer     `json:"computers"`
+}

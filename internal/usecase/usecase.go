@@ -137,6 +137,8 @@ type GLPI interface {
 	GetUserByName(string) (entity.GLPIUser, error)
 	GetUserById(int) (entity.GLPIUser, error)
 	GetUserProfiles(int) ([]entity.GLPIUserProfile, error)
+	GetEntities() ([]entity.GLPIEntity, error)
+	GetComputersByEntities([]int) ([]entity.GLPIComputer, error)
 	GetUserGroups(int) ([]entity.IdName, error)
 	GetGroups() ([]entity.IdName, error)
 	GetAllSoftwares() ([]entity.Software, error)

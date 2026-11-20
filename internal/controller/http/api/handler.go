@@ -25,58 +25,58 @@ type UseCase interface {
 	UpdateComputerLocalAdmins(entity.Permissions, string, string, string) error
 	FillRedisCaсheFromAD(context.Context) error
 	FillRedisCaсheFromIUTM() error
-	LoadUserPermissions(string) (entity.Permissions, error)                                                      //LoadUserPermissions
-	IUTMGetList(string) ([]string, error)                                                                        //IUTMGetWlist
-	IUTMGetAllLists() ([]entity.UrlInfo, error)                                                                  //IUTMGetAllLists
-	IsAppInitialized() bool                                                                                      // Приложение инициализировано
-	ADUserLocked(string) bool                                                                                    // Пользователь заблокирован
-	GetAppRoles() ([]entity.IdNameDescription, error)                                                            // Все роли пользователей приложения
-	GetSections(string) ([]entity.IdNameDescription, error)                                                      // Все роли пользователей приложения
-	GetDomainAccess(string) ([]entity.DomainAccess, error)                                                       // Все роли пользователей приложения
-	GetUserRoles(string) ([]entity.IdNameDescription, error)                                                     // Все роли пользователей приложения
-	GetAppSections() ([]entity.IdNameDescription, error)                                                         // Все разделы  приложения
-	SetUserRole(entity.Permissions, string, int) error                                                           // Установить роль пользователя
-	DelUserRole(entity.Permissions, string, int) error                                                           // Удалить роль приложения пользователя
-	DelUserDomainRole(entity.Permissions, string, string) error                                                  // Удалить роль приложения пользователя
-	DelUserSection(entity.Permissions, string, string) error                                                     // Удалить раздел приложения пользователя
-	AddUserRole(entity.Permissions, string, int) (*entity.IdNameDescription, error)                              // Добавить роль приложения пользователя
-	AddUserDomainRole(entity.Permissions, string, string, string) (*entity.DomainAccess, string, error)          // Добавить роль приложения пользователя
-	AddUserSection(entity.Permissions, string, string) (*entity.IdNameDescription, error)                        // Добавить раздел приложения пользователя
-	DeleteAllUserRights(entity.Permissions, string) error                                                        // Удалить все права пользователя
-	GetPermissionAudit(int) ([]entity.PermissionAudit, error)                                                    // Аудит изменений прав
-	GetUserSoftwareAudit(int) ([]entity.UserSoftwareAudit, error)                                                // Аудит пользователей систем
-	GetAppResources(string) ([]entity.IdName, error)                                                             // Все ресурсы приложения
-	Authenticate(entity.LoginForm) (bool, map[string]string, error)                                              // Аутентификация
-	SetUserIp(entity.UserActivityForm) (string, error)                                                           // Установить ip пользователя
-	GetADUsers(entity.Permissions) ([]map[string]interface{}, error)                                             // Пользователи домена
-	GetADUsersPublicInfo(entity.Permissions) ([]map[string]interface{}, error)                                   // Пользователи домена соклащённая информация
-	GetADComputers(entity.Permissions) ([]map[string]interface{}, error)                                         // Компьютеры домена
-	GetADComputersVersions(string, entity.Permissions) ([]entity.ComputerVersionCount, error)                    // Кол-во компьютеров домена по версиям ОС
-	GetADComputersOSFamily(string, entity.Permissions) ([]entity.ComputerFamilyCount, error)                     // Кол-во компьютеров домена по семействам ОС
-	GetADLastComputers(string, entity.Permissions) ([]entity.DomainComputer, error)                              // Компьютеры домена с последними логинами
-	GetUser(string) (map[string]interface{}, error)                                                              // Свойства пользователя домена
-	UserExist(string) error                                                                                      // Существует ли пользователь в доменах
-	GetCurrentUser(entity.Permissions) (map[string]interface{}, error)                                           // Свойства залогиненного пользователя домена
-	GetUserADPropertys(string, entity.Permissions) (map[string]interface{}, error)                               // Разрешённые сппециалисту свойства пользователя домена
-	GetUserADPropertysSimple(string) (*entity.SimpleUser, error)                                                 // Упрощенные  свойства пользователя домена
-	GetCurrentUserResources(string) ([]entity.AppResource, error)                                                // Разрешённые ресурсы
-	GetGlpiUser(string) (entity.GLPIUser, error)                                                                 // Пользователь GLPI
-	GetGlpiUserForTechnical(string, string) (*entity.GLPIUser, error)                                            // Пользователь GLPI для технического специалиста
-	GetAdCounts() (int, int, error)                                                                              // Основная статистика доменов (все домены)
-	GetAdCountsDomain(string) (int, int, error)                                                                  // Статистика по одному домену
-	GetDomainList(entity.Permissions) []entity.DomainList                                                        // Список доменов
-	DomainList() []entity.DomainList                                                                             // Список всех доменов
-	GetADGroupUsers(string, string) ([]map[string]interface{}, error)                                            // Пользователи группы
-	UserInDomainGroup2(string, string, string) error                                                             // Проверить, находится ли пользователь в группе домена
-	ADUserAddGroup(string, string) error                                                                         // Добавить пользователя в группу
-	ADUserDelGroup(string, string) error                                                                         // Удалить пользователя из группы
-	SwitchUserGroupInternet(string, string, string, bool, int) error                                             // Изменить группу интернета пользователя (с поддержкой временного режима)
-	GetTemporaryGroupChange(string) (*entity.TemporaryGroupChange, error)                                        // Получить информацию о временном изменении группы пользователя
-	DeleteTemporaryGroupChange(string) error                                                                     // Удалить временное изменение группы и восстановить предыдущую группу
-	GetUserSoftwares(string) ([]entity.Software, error)                                                          // Список систем пользователя
-	GetSoftwares() ([]entity.Software, error)                                                                    // Список всех систем
-	GetSoftwaresUsers() ([]entity.SoftUser, error)                                                               // Список всех систем пользователя
-	GetSoftware(string) (entity.Software, error)                                                                 // Одна система
+	LoadUserPermissions(string) (entity.Permissions, error)                                             //LoadUserPermissions
+	IUTMGetList(string) ([]string, error)                                                               //IUTMGetWlist
+	IUTMGetAllLists() ([]entity.UrlInfo, error)                                                         //IUTMGetAllLists
+	IsAppInitialized() bool                                                                             // Приложение инициализировано
+	ADUserLocked(string) bool                                                                           // Пользователь заблокирован
+	GetAppRoles() ([]entity.IdNameDescription, error)                                                   // Все роли пользователей приложения
+	GetSections(string) ([]entity.IdNameDescription, error)                                             // Все роли пользователей приложения
+	GetDomainAccess(string) ([]entity.DomainAccess, error)                                              // Все роли пользователей приложения
+	GetUserRoles(string) ([]entity.IdNameDescription, error)                                            // Все роли пользователей приложения
+	GetAppSections() ([]entity.IdNameDescription, error)                                                // Все разделы  приложения
+	SetUserRole(entity.Permissions, string, int) error                                                  // Установить роль пользователя
+	DelUserRole(entity.Permissions, string, int) error                                                  // Удалить роль приложения пользователя
+	DelUserDomainRole(entity.Permissions, string, string) error                                         // Удалить роль приложения пользователя
+	DelUserSection(entity.Permissions, string, string) error                                            // Удалить раздел приложения пользователя
+	AddUserRole(entity.Permissions, string, int) (*entity.IdNameDescription, error)                     // Добавить роль приложения пользователя
+	AddUserDomainRole(entity.Permissions, string, string, string) (*entity.DomainAccess, string, error) // Добавить роль приложения пользователя
+	AddUserSection(entity.Permissions, string, string) (*entity.IdNameDescription, error)               // Добавить раздел приложения пользователя
+	DeleteAllUserRights(entity.Permissions, string) error                                               // Удалить все права пользователя
+	GetPermissionAudit(int) ([]entity.PermissionAudit, error)                                           // Аудит изменений прав
+	GetUserSoftwareAudit(int) ([]entity.UserSoftwareAudit, error)                                       // Аудит пользователей систем
+	GetAppResources(string) ([]entity.IdName, error)                                                    // Все ресурсы приложения
+	Authenticate(entity.LoginForm) (bool, map[string]string, error)                                     // Аутентификация
+	SetUserIp(entity.UserActivityForm) (string, error)                                                  // Установить ip пользователя
+	GetADUsers(entity.Permissions) ([]map[string]interface{}, error)                                    // Пользователи домена
+	GetADUsersPublicInfo(entity.Permissions) ([]map[string]interface{}, error)                          // Пользователи домена соклащённая информация
+	GetADComputers(entity.Permissions) ([]map[string]interface{}, error)                                // Компьютеры домена
+	GetADComputersVersions(string, entity.Permissions) ([]entity.ComputerVersionCount, error)           // Кол-во компьютеров домена по версиям ОС
+	GetADComputersOSFamily(string, entity.Permissions) ([]entity.ComputerFamilyCount, error)            // Кол-во компьютеров домена по семействам ОС
+	GetADLastComputers(string, entity.Permissions) ([]entity.DomainComputer, error)                     // Компьютеры домена с последними логинами
+	GetUser(string) (map[string]interface{}, error)                                                     // Свойства пользователя домена
+	UserExist(string) error                                                                             // Существует ли пользователь в доменах
+	GetCurrentUser(entity.Permissions) (map[string]interface{}, error)                                  // Свойства залогиненного пользователя домена
+	GetUserADPropertys(string, entity.Permissions) (map[string]interface{}, error)                      // Разрешённые сппециалисту свойства пользователя домена
+	GetUserADPropertysSimple(string) (*entity.SimpleUser, error)                                        // Упрощенные  свойства пользователя домена
+	GetCurrentUserResources(string) ([]entity.AppResource, error)                                       // Разрешённые ресурсы
+	GetGlpiUser(string) (entity.GLPIUser, error)                                                        // Пользователь GLPI
+	GetGlpiUserForTechnical(string, string) (*entity.GLPIUser, error)                                   // Пользователь GLPI для технического специалиста
+	GetAdCounts() (int, int, error)                                                                     // Основная статистика доменов (все домены)
+	GetAdCountsDomain(string) (int, int, error)                                                         // Статистика по одному домену
+	GetDomainList(entity.Permissions) []entity.DomainList                                               // Список доменов
+	DomainList() []entity.DomainList                                                                    // Список всех доменов
+	GetADGroupUsers(string, string) ([]map[string]interface{}, error)                                   // Пользователи группы
+	UserInDomainGroup2(string, string, string) error                                                    // Проверить, находится ли пользователь в группе домена
+	ADUserAddGroup(string, string) error                                                                // Добавить пользователя в группу
+	ADUserDelGroup(string, string) error                                                                // Удалить пользователя из группы
+	SwitchUserGroupInternet(string, string, string, bool, int) error                                    // Изменить группу интернета пользователя (с поддержкой временного режима)
+	GetTemporaryGroupChange(string) (*entity.TemporaryGroupChange, error)                               // Получить информацию о временном изменении группы пользователя
+	DeleteTemporaryGroupChange(string) error                                                            // Удалить временное изменение группы и восстановить предыдущую группу
+	GetUserSoftwares(string) ([]entity.Software, error)                                                 // Список систем пользователя
+	GetSoftwares() ([]entity.Software, error)                                                           // Список всех систем
+	GetSoftwaresUsers() ([]entity.SoftUser, error)                                                      // Список всех систем пользователя
+	GetSoftware(string) (entity.Software, error)                                                        // Одна система
 	SaveSoftwareMailTemplate(string, entity.SoftwareMailTemplate, string, entity.Permissions) (entity.SoftwareMailTemplate, error)
 	DeleteSoftwareMailTemplate(string, string, entity.Permissions) (entity.SoftwareMailTemplate, error)
 	GetSoftwareJournal(string) (*[]entity.SoftwareJournal, error)                                                // Одна система
@@ -98,6 +98,7 @@ type UseCase interface {
 	GetGLPITicket(string, string) (entity.GLPI_Ticket, error)                                                    // Одна заявка GLPI
 	GetGLPITicketReport(string, string) (*entity.GLPI_Ticket_Report, error)                                      // Одна заявка GLPI для отчетов
 	GetGLPITicketSimple(string) (entity.GLPI_Ticket, error)                                                      // Одна заявка GLPI
+	GetGLPIComputers(string) (entity.GLPIComputersResult, error)                                                 // Компьютеры GLPI по доступным организациям
 	GetGLPITicketSolutionTemplates(string) ([]entity.GLPI_Ticket_Profile, error)                                 // Шаблоны решений заявки
 	GetGLPIProblem(string, string) (entity.GLPI_Problem, error)                                                  // Одна проблема GLPI
 	GetGLPIOtkazes(string, string) ([]entity.GLPI_Otkaz, error)                                                  // Отказы GLPI за период
