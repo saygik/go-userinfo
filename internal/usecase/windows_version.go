@@ -13,6 +13,7 @@ type WindowsVersionInfo struct {
 // соответствие build-номера Windows маркетинговому имени версии (клиентские ОС)
 var windowsBuildToHuman = map[int]string{
 	28000: "26H1", // Windows 11
+	26300: "26H2", // Windows 11
 	26200: "25H2", // Windows 11
 	26100: "24H2", // Windows 11 24H2
 	22631: "23H2", // Windows 11 23H2
@@ -34,8 +35,8 @@ var windowsBuildToHuman = map[int]string{
 	10586: "1511",
 	10240: "1507",
 
-	9600: "8.1", // Windows 8.1
-	9200: "8",   // Windows 8
+	9600: "8.1",   // Windows 8.1
+	9200: "8",     // Windows 8
 	7601: "7 SP1", // Windows 7 SP1 / Server 2008 R2
 	7600: "7",
 
