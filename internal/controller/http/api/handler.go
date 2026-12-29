@@ -99,6 +99,8 @@ type UseCase interface {
 	GetGLPITicketReport(string, string) (*entity.GLPI_Ticket_Report, error)                                      // Одна заявка GLPI для отчетов
 	GetGLPITicketSimple(string) (entity.GLPI_Ticket, error)                                                      // Одна заявка GLPI
 	GetGLPIComputers(string) (entity.GLPIComputersResult, error)                                                 // Компьютеры GLPI по доступным организациям
+	GetGLPIUserGroupsByLogin(string) ([]entity.IdName, error)                                                    // Группы GLPI пользователя по логину
+	GetGLPIGroupLogins(int) ([]string, error)                                                                    // Логины пользователей группы GLPI
 	GetGLPITicketSolutionTemplates(string) ([]entity.GLPI_Ticket_Profile, error)                                 // Шаблоны решений заявки
 	GetGLPIProblem(string, string) (entity.GLPI_Problem, error)                                                  // Одна проблема GLPI
 	GetGLPIOtkazes(string, string) ([]entity.GLPI_Otkaz, error)                                                  // Отказы GLPI за период
@@ -221,6 +223,18 @@ func (h *Handler) TokenAuthMiddleware() gin.HandlerFunc {
 func (h *Handler) UserFromTokenTokenMiddleware() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		h.UserFromToken(c)
+		c.Next()
+	}
+}
+
+// ApiKeyAuthMiddleware пропускает только запросы интеграций с валидным
+// заголовком X-Api-Key (ключи из ApiIntegrations.AllowedApi).
+func (h *Handler) ApiKeyAuthMiddleware() gin.HandlerFunc {
+	return func(c *gin.Context) {
+		if !h.IsApiRequest(c) {
+			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "неверный или отсутствующий API-ключ"})
+			return
+		}
 		c.Next()
 	}
 }

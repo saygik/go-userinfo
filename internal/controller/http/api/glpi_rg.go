@@ -6,6 +6,8 @@ func (h *Handler) NewGlpiRouterGroup() *gin.RouterGroup {
 	rg := h.rg.Group("/glpi")
 	rg.GET("/whoami", h.TokenAuthMiddleware(), h.GlpiCurrentUser)
 	rg.GET("/user/:username", h.TokenAuthMiddleware(), h.GetGLPIUser)
+	rg.GET("/user/:username/groups", h.ApiKeyAuthMiddleware(), h.GetGLPIUserGroups) // * Группы GLPI пользователя по логину (внешний API)
+	rg.GET("/group/:id/users", h.ApiKeyAuthMiddleware(), h.GetGLPIGroupUsers)       // * Логины пользователей группы GLPI (внешний API)
 	rg.GET("/nctickets", h.TokenAuthMiddleware(), h.GetTicketsNonClosed)
 	rg.GET("/tickets/mygroups", h.TokenAuthMiddleware(), h.GetTicketsInMyGroups)
 	rg.GET("/ticket/:id", h.TokenAuthMiddleware(), h.GetTicket)                                // * Заявка

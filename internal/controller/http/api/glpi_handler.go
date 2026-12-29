@@ -2,6 +2,7 @@ package api
 
 import (
 	"net/http"
+	"strconv"
 	"strings"
 	"time"
 
@@ -503,4 +504,40 @@ func (h *Handler) GetTicketsInMyGroups(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{"data": tickets})
 
+}
+
+// GetGLPIUserGroups возвращает группы GLPI пользователя по логину.
+// Доступно только интеграциям с валидным X-Api-Key.
+func (h *Handler) GetGLPIUserGroups(c *gin.Context) {
+	login := strings.TrimSpace(c.Param("username"))
+	if login == "" {
+		c.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "не указан логин пользователя"})
+		return
+	}
+
+	groups, err := h.uc.GetGLPIUserGroupsByLogin(login)
+	if err != nil {
+		c.AbortWithStatusJSON(http.StatusNotAcceptable, gin.H{"message": "ошибка получения групп пользователя GLPI", "error": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": groups})
+}
+
+// GetGLPIGroupUsers возвращает логины пользователей группы GLPI по её id.
+// Доступно только интеграциям с валидным X-Api-Key.
+func (h *Handler) GetGLPIGroupUsers(c *gin.Context) {
+	groupID, err := strconv.Atoi(c.Param("id"))
+	if err != nil || groupID <= 0 {
+		c.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "неверный id группы GLPI"})
+		return
+	}
+
+	logins, err := h.uc.GetGLPIGroupLogins(groupID)
+	if err != nil {
+		c.AbortWithStatusJSON(http.StatusNotAcceptable, gin.H{"message": "ошибка получения пользователей группы GLPI", "error": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": logins})
 }
