@@ -35,6 +35,12 @@ type GLPIUser struct {
 	Tickets        []GLPI_Ticket     `json:"tickets"`
 }
 
+// GLPIGroupUser — пользователь группы GLPI для внешнего API.
+type GLPIGroupUser struct {
+	Login       string `json:"login"`
+	DisplayName string `json:"displayName,omitempty"`
+}
+
 type GLPIUserShort struct {
 	Id        int                    `db:"id" json:"id"`
 	Name      string                 `db:"name" json:"name"`

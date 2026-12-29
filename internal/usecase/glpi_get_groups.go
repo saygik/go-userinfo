@@ -28,8 +28,9 @@ func (u *UseCase) GetGLPIUserGroupsByLogin(login string) ([]entity.IdName, error
 	return groups, nil
 }
 
-// GetGLPIGroupLogins возвращает логины пользователей группы GLPI по её id.
-func (u *UseCase) GetGLPIGroupLogins(groupID int) ([]string, error) {
+// GetGLPIGroupUsers возвращает логины пользователей группы GLPI по её id
+// и displayName из AD, если пользователь там найден.
+func (u *UseCase) GetGLPIGroupUsers(groupID int) ([]entity.GLPIGroupUser, error) {
 	if groupID <= 0 {
 		return nil, u.Error("неверный id группы GLPI")
 	}
@@ -39,11 +40,29 @@ func (u *UseCase) GetGLPIGroupLogins(groupID int) ([]string, error) {
 		return nil, u.Error("ошибка получения пользователей группы GLPI")
 	}
 
-	logins := make([]string, 0, len(users))
+	result := make([]entity.GLPIGroupUser, 0, len(users))
 	for _, one := range users {
-		if one.Name != "" {
-			logins = append(logins, one.Name)
+		if one.Name == "" {
+			continue
+		}
+		result = append(result, entity.GLPIGroupUser{
+			Login:       one.Name,
+			DisplayName: u.glpiUserDisplayName(one.Name),
+		})
+	}
+	return result, nil
+}
+
+// glpiUserDisplayName возвращает displayName пользователя из AD по логину GLPI.
+func (u *UseCase) glpiUserDisplayName(login string) string {
+	user, err := u.GetUserShort(login)
+	if err != nil {
+		return ""
+	}
+	if val, ok := user["displayName"]; ok {
+		if displayName, ok := val.(string); ok {
+			return displayName
 		}
 	}
-	return logins, nil
+	return ""
 }

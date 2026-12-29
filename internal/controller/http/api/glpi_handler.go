@@ -524,7 +524,8 @@ func (h *Handler) GetGLPIUserGroups(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"data": groups})
 }
 
-// GetGLPIGroupUsers возвращает логины пользователей группы GLPI по её id.
+// GetGLPIGroupUsers возвращает логины пользователей группы GLPI по её id
+// и displayName из AD, если пользователь там найден.
 // Доступно только интеграциям с валидным X-Api-Key.
 func (h *Handler) GetGLPIGroupUsers(c *gin.Context) {
 	groupID, err := strconv.Atoi(c.Param("id"))
@@ -533,11 +534,11 @@ func (h *Handler) GetGLPIGroupUsers(c *gin.Context) {
 		return
 	}
 
-	logins, err := h.uc.GetGLPIGroupLogins(groupID)
+	users, err := h.uc.GetGLPIGroupUsers(groupID)
 	if err != nil {
 		c.AbortWithStatusJSON(http.StatusNotAcceptable, gin.H{"message": "ошибка получения пользователей группы GLPI", "error": err.Error()})
 		return
 	}
 
-	c.JSON(http.StatusOK, gin.H{"data": logins})
+	c.JSON(http.StatusOK, gin.H{"data": users})
 }

@@ -100,7 +100,7 @@ type UseCase interface {
 	GetGLPITicketSimple(string) (entity.GLPI_Ticket, error)                                                      // Одна заявка GLPI
 	GetGLPIComputers(string) (entity.GLPIComputersResult, error)                                                 // Компьютеры GLPI по доступным организациям
 	GetGLPIUserGroupsByLogin(string) ([]entity.IdName, error)                                                    // Группы GLPI пользователя по логину
-	GetGLPIGroupLogins(int) ([]string, error)                                                                    // Логины пользователей группы GLPI
+	GetGLPIGroupUsers(int) ([]entity.GLPIGroupUser, error)                                                       // Пользователи группы GLPI (логин + displayName из AD)
 	GetGLPITicketSolutionTemplates(string) ([]entity.GLPI_Ticket_Profile, error)                                 // Шаблоны решений заявки
 	GetGLPIProblem(string, string) (entity.GLPI_Problem, error)                                                  // Одна проблема GLPI
 	GetGLPIOtkazes(string, string) ([]entity.GLPI_Otkaz, error)                                                  // Отказы GLPI за период

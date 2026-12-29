@@ -227,7 +227,7 @@ API `/api/software/one/:id/users` и `/api/software/all/users` возвраща�
 | GLPI | GET | `/api/glpi/whoami` | да | Текущий пользователь GLPI. |
 | GLPI | GET | `/api/glpi/user/:username` | да | Профиль пользователя GLPI. |
 | GLPI | GET | `/api/glpi/user/:username/groups` | X-Api-Key | Группы GLPI пользователя по логину (`id`, `name`). |
-| GLPI | GET | `/api/glpi/group/:id/users` | X-Api-Key | Логины пользователей группы GLPI по её id. |
+| GLPI | GET | `/api/glpi/group/:id/users` | X-Api-Key | Пользователи группы GLPI по её id: `login` и `displayName` из AD (если найден). |
 | GLPI | GET | `/api/glpi/nctickets` | да | Нерешенные заявки GLPI. |
 | GLPI | GET | `/api/glpi/tickets/mygroups` | да | Незакрытые заявки в группах слежения пользователя. |
 | GLPI | GET | `/api/glpi/ticket/:id` | да | Получить заявку. |
